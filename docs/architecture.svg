@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="-apple-system, system-ui, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+    </marker>
+    <linearGradient id="bronze" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#CD7F32"/>
+      <stop offset="100%" stop-color="#A0522D"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#C0C0C0"/>
+      <stop offset="100%" stop-color="#808080"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#DAA520"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="480" fill="#FAFAF9"/>
+
+  <!-- Title -->
+  <text x="450" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#111827">
+    NYC Taxi ELT Pipeline — Medallion Architecture on Snowflake
+  </text>
+  <text x="450" y="60" text-anchor="middle" font-size="13" fill="#6B7280">
+    Airflow orchestration · dbt transformation · Snowflake warehouse
+  </text>
+
+  <!-- Source -->
+  <g>
+    <rect x="40" y="110" width="150" height="80" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+    <text x="115" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">NYC TLC</text>
+    <text x="115" y="158" text-anchor="middle" font-size="11" fill="#6B7280">Public parquet files</text>
+    <text x="115" y="174" text-anchor="middle" font-size="11" fill="#6B7280">S3 bucket</text>
+  </g>
+
+  <!-- Airflow -->
+  <g>
+    <rect x="230" y="110" width="150" height="80" rx="10" fill="#017CEE" stroke="#0164BE" stroke-width="2"/>
+    <text x="305" y="140" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Airflow DAG</text>
+    <text x="305" y="158" text-anchor="middle" font-size="11" fill="#E0F2FE">Python + COPY INTO</text>
+    <text x="305" y="174" text-anchor="middle" font-size="11" fill="#E0F2FE">Daily @ 03:00 UTC</text>
+  </g>
+
+  <!-- Snowflake container -->
+  <rect x="420" y="90" width="440" height="330" rx="14" fill="#FFFFFF" stroke="#29B5E8" stroke-width="2.5"/>
+  <text x="640" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#29B5E8">SNOWFLAKE</text>
+
+  <!-- Bronze -->
+  <g>
+    <rect x="450" y="130" width="380" height="68" rx="8" fill="url(#bronze)"/>
+    <text x="640" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">BRONZE</text>
+    <text x="640" y="180" text-anchor="middle" font-size="11" fill="#FFF7ED">Raw, typed, with ingestion metadata</text>
+  </g>
+
+  <!-- Silver -->
+  <g>
+    <rect x="450" y="220" width="380" height="68" rx="8" fill="url(#silver)"/>
+    <text x="640" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">SILVER</text>
+    <text x="640" y="270" text-anchor="middle" font-size="11" fill="#111827">Cleaned · dedup · business-rule filtered · incremental</text>
+  </g>
+
+  <!-- Gold -->
+  <g>
+    <rect x="450" y="310" width="380" height="88" rx="8" fill="url(#gold)"/>
+    <text x="640" y="338" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">GOLD</text>
+    <text x="640" y="360" text-anchor="middle" font-size="11" fill="#111827">Conformed dims (zone, date) + fct_trips</text>
+    <text x="640" y="378" text-anchor="middle" font-size="11" fill="#111827">+ agg_daily_metrics</text>
+  </g>
+
+  <!-- Arrows source -> airflow -->
+  <line x1="190" y1="150" x2="226" y2="150" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- airflow -> bronze -->
+  <line x1="380" y1="150" x2="445" y2="162" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- bronze -> silver -->
+  <line x1="640" y1="200" x2="640" y2="216" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- silver -> gold -->
+  <line x1="640" y1="290" x2="640" y2="306" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Footer tags -->
+  <g font-size="10" fill="#6B7280">
+    <rect x="40" y="430" width="70" height="22" rx="4" fill="#F3F4F6"/>
+    <text x="75" y="445" text-anchor="middle" fill="#374151">dbt tests</text>
+
+    <rect x="120" y="430" width="100" height="22" rx="4" fill="#F3F4F6"/>
+    <text x="170" y="445" text-anchor="middle" fill="#374151">Reconciliation</text>
+
+    <rect x="230" y="430" width="70" height="22" rx="4" fill="#F3F4F6"/>
+    <text x="265" y="445" text-anchor="middle" fill="#374151">SCD T1/T2</text>
+
+    <rect x="310" y="430" width="80" height="22" rx="4" fill="#F3F4F6"/>
+    <text x="350" y="445" text-anchor="middle" fill="#374151">Incremental</text>
+
+    <rect x="400" y="430" width="90" height="22" rx="4" fill="#F3F4F6"/>
+    <text x="445" y="445" text-anchor="middle" fill="#374151">Slack alerting</text>
+  </g>
+</svg>

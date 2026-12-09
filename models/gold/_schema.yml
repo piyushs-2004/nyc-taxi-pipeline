@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: "Enriched trip-grain fact table with FKs to conformed zone and date dimensions"
+    columns:
+      - name: trip_key
+        description: "Primary key — inherited from Silver natural key"
+        tests:
+          - not_null
+          - unique
+      - name: pickup_date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_dates')
+              field: date_key
+      - name: pickup_zone_key
+        tests:
+          - relationships:
+              to: ref('dim_zones')
+              field: zone_key
+      - name: dropoff_zone_key
+        tests:
+          - relationships:
+              to: ref('dim_zones')
+              field: zone_key
+      - name: fare_amount
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+
+  - name: dim_zones
+    description: "Conformed zone dimension shared across all trip-related facts"
+    columns:
+      - name: zone_key
+        tests: [not_null, unique]
+      - name: location_id
+        tests: [not_null, unique]
+
+  - name: dim_dates
+    description: "Conformed date dimension"
+    columns:
+      - name: date_key
+        tests: [not_null, unique]
+      - name: date_actual
+        tests: [not_null, unique]
+
+  - name: agg_daily_metrics
+    description: "Daily trip metrics aggregated by pickup borough"
+    columns:
+      - name: pickup_date
+        tests: [not_null]
+      - name: pickup_borough
+        tests: [not_null]

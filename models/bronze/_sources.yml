@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('DBT_RAW_DATABASE', 'NYC_TAXI_DEV') }}"
+    schema: raw
+    description: "Raw landing zone for NYC TLC trip data loaded by Airflow ingestion job"
+    tables:
+      - name: yellow_tripdata
+        description: "Raw yellow taxi trips loaded from TLC public parquet files"
+        columns:
+          - name: VendorID
+            description: "TPEP provider code"
+          - name: tpep_pickup_datetime
+            description: "Trip start timestamp"
+          - name: tpep_dropoff_datetime
+            description: "Trip end timestamp"
+          - name: passenger_count
+          - name: trip_distance
+          - name: PULocationID
+          - name: DOLocationID
+          - name: fare_amount
+          - name: tip_amount
+          - name: total_amount
+          - name: payment_type
+        loaded_at_field: _ingested_at
+        freshness:
+          warn_after: {count: 36, period: hour}
+          error_after: {count: 72, period: hour}

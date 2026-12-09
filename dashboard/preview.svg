@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="-apple-system, system-ui, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#F9FAFB"/>
+      <stop offset="100%" stop-color="#F3F4F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="760" fill="url(#bgGrad)"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="760" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="20" y="45" font-size="18" font-weight="700" fill="#111827">🚕 NYC Taxi Analytics</text>
+  <text x="20" y="65" font-size="11" fill="#6B7280">Powered by Snowflake · dbt · Airflow</text>
+
+  <text x="20" y="110" font-size="12" font-weight="600" fill="#374151">Date range</text>
+  <rect x="20" y="120" width="200" height="34" rx="6" fill="#F9FAFB" stroke="#D1D5DB"/>
+  <text x="30" y="142" font-size="12" fill="#111827">2024-01-01 → 2024-01-31</text>
+
+  <text x="20" y="190" font-size="12" font-weight="600" fill="#374151">Pickup borough</text>
+  <g font-size="11" fill="#1E40AF">
+    <rect x="20" y="200" width="78" height="26" rx="13" fill="#DBEAFE"/>
+    <text x="59" y="217" text-anchor="middle">Manhattan ✕</text>
+    <rect x="104" y="200" width="68" height="26" rx="13" fill="#DBEAFE"/>
+    <text x="138" y="217" text-anchor="middle">Brooklyn ✕</text>
+    <rect x="20" y="232" width="62" height="26" rx="13" fill="#DBEAFE"/>
+    <text x="51" y="249" text-anchor="middle">Queens ✕</text>
+  </g>
+
+  <line x1="20" y1="690" x2="220" y2="690" stroke="#E5E7EB"/>
+  <text x="20" y="712" font-size="11" fill="#6B7280">Built by Piyush Singh</text>
+  <text x="20" y="728" font-size="11" fill="#2563EB">GitHub repo →</text>
+
+  <!-- Main area -->
+  <text x="270" y="50" font-size="26" font-weight="700" fill="#111827">NYC Yellow Taxi Dashboard</text>
+  <text x="270" y="72" font-size="12" fill="#6B7280">Data from Gold layer · 2024-01-01 → 2024-01-31</text>
+
+  <!-- KPI row -->
+  <g>
+    <!-- KPI 1 -->
+    <rect x="270" y="95" width="175" height="80" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="285" y="118" font-size="11" fill="#6B7280">Total Trips</text>
+    <text x="285" y="150" font-size="22" font-weight="700" fill="#111827">2,843,120</text>
+
+    <!-- KPI 2 -->
+    <rect x="455" y="95" width="175" height="80" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="470" y="118" font-size="11" fill="#6B7280">Revenue</text>
+    <text x="470" y="150" font-size="22" font-weight="700" fill="#111827">$53.2M</text>
+
+    <!-- KPI 3 -->
+    <rect x="640" y="95" width="175" height="80" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="655" y="118" font-size="11" fill="#6B7280">Passengers</text>
+    <text x="655" y="150" font-size="22" font-weight="700" fill="#111827">4,210,990</text>
+
+    <!-- KPI 4 -->
+    <rect x="825" y="95" width="175" height="80" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="840" y="118" font-size="11" fill="#6B7280">Avg Fare</text>
+    <text x="840" y="150" font-size="22" font-weight="700" fill="#111827">$18.72</text>
+
+    <!-- KPI 5 -->
+    <rect x="1010" y="95" width="175" height="80" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+    <text x="1025" y="118" font-size="11" fill="#6B7280">Avg Tip %</text>
+    <text x="1025" y="150" font-size="22" font-weight="700" fill="#111827">16.8%</text>
+  </g>
+
+  <!-- Chart 1: Line chart -->
+  <rect x="270" y="200" width="610" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="285" y="225" font-size="14" font-weight="600" fill="#111827">Daily revenue by borough</text>
+
+  <!-- Axes -->
+  <line x1="315" y1="420" x2="860" y2="420" stroke="#D1D5DB"/>
+  <line x1="315" y1="250" x2="315" y2="420" stroke="#D1D5DB"/>
+  <!-- Y gridlines -->
+  <line x1="315" y1="300" x2="860" y2="300" stroke="#F3F4F6"/>
+  <line x1="315" y1="350" x2="860" y2="350" stroke="#F3F4F6"/>
+  <text x="310" y="305" text-anchor="end" font-size="9" fill="#6B7280">900k</text>
+  <text x="310" y="355" text-anchor="end" font-size="9" fill="#6B7280">600k</text>
+  <text x="310" y="425" text-anchor="end" font-size="9" fill="#6B7280">300k</text>
+
+  <!-- Manhattan line -->
+  <polyline fill="none" stroke="#2563EB" stroke-width="2.5"
+    points="320,290 350,275 390,310 430,295 470,260 510,250 550,285 590,270 630,300 670,255 710,245 750,290 790,275 830,260 855,270"/>
+  <!-- Brooklyn line -->
+  <polyline fill="none" stroke="#10B981" stroke-width="2.5"
+    points="320,360 350,355 390,365 430,350 470,345 510,340 550,360 590,355 630,370 670,340 710,335 750,360 790,355 830,345 855,350"/>
+  <!-- Queens line -->
+  <polyline fill="none" stroke="#F59E0B" stroke-width="2.5"
+    points="320,395 350,388 390,400 430,385 470,375 510,370 550,390 590,385 630,400 670,370 710,365 750,395 790,385 830,375 855,380"/>
+
+  <!-- Legend -->
+  <g font-size="10" fill="#374151">
+    <circle cx="700" cy="235" r="4" fill="#2563EB"/>
+    <text x="710" y="239">Manhattan</text>
+    <circle cx="775" cy="235" r="4" fill="#10B981"/>
+    <text x="785" y="239">Brooklyn</text>
+    <circle cx="845" cy="235" r="4" fill="#F59E0B"/>
+    <text x="855" y="239">Queens</text>
+  </g>
+
+  <!-- X-axis labels -->
+  <g font-size="9" fill="#6B7280" text-anchor="middle">
+    <text x="320" y="438">Jan 1</text>
+    <text x="500" y="438">Jan 10</text>
+    <text x="680" y="438">Jan 20</text>
+    <text x="855" y="438">Jan 31</text>
+  </g>
+
+  <!-- Chart 2: Hour-of-day bar -->
+  <rect x="900" y="200" width="285" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="915" y="225" font-size="14" font-weight="600" fill="#111827">Trips by hour of day</text>
+  <line x1="925" y1="420" x2="1170" y2="420" stroke="#D1D5DB"/>
+  <g fill="#29B5E8">
+    <rect x="928" y="413" width="8" height="7"/>
+    <rect x="938" y="416" width="8" height="4"/>
+    <rect x="948" y="418" width="8" height="2"/>
+    <rect x="958" y="418" width="8" height="2"/>
+    <rect x="968" y="418" width="8" height="2"/>
+    <rect x="978" y="416" width="8" height="4"/>
+    <rect x="988" y="410" width="8" height="10"/>
+    <rect x="998" y="400" width="8" height="20"/>
+    <rect x="1008" y="385" width="8" height="35"/>
+    <rect x="1018" y="383" width="8" height="37"/>
+    <rect x="1028" y="386" width="8" height="34"/>
+    <rect x="1038" y="382" width="8" height="38"/>
+    <rect x="1048" y="378" width="8" height="42"/>
+    <rect x="1058" y="375" width="8" height="45"/>
+    <rect x="1068" y="373" width="8" height="47"/>
+    <rect x="1078" y="368" width="8" height="52"/>
+    <rect x="1088" y="358" width="8" height="62"/>
+    <rect x="1098" y="348" width="8" height="72"/>
+    <rect x="1108" y="355" width="8" height="65"/>
+    <rect x="1118" y="372" width="8" height="48"/>
+    <rect x="1128" y="378" width="8" height="42"/>
+    <rect x="1138" y="385" width="8" height="35"/>
+    <rect x="1148" y="400" width="8" height="20"/>
+    <rect x="1158" y="408" width="8" height="12"/>
+  </g>
+  <g font-size="9" fill="#6B7280" text-anchor="middle">
+    <text x="932" y="438">0</text>
+    <text x="1022" y="438">9</text>
+    <text x="1102" y="438">17</text>
+    <text x="1162" y="438">23</text>
+  </g>
+
+  <!-- Chart 3: Top zones bar -->
+  <rect x="270" y="480" width="915" height="260" rx="10" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="285" y="505" font-size="14" font-weight="600" fill="#111827">Top 15 pickup zones by trip volume</text>
+
+  <g font-size="10" fill="#374151">
+    <text x="420" y="528" text-anchor="end">Midtown Center</text>
+    <rect x="425" y="520" width="520" height="12" fill="#66C2A5"/>
+    <text x="955" y="530" font-size="9" fill="#374151">185,000</text>
+
+    <text x="420" y="545" text-anchor="end">JFK Airport</text>
+    <rect x="425" y="537" width="400" height="12" fill="#FC8D62"/>
+    <text x="835" y="547" font-size="9" fill="#374151">142,000</text>
+
+    <text x="420" y="562" text-anchor="end">Upper East Side South</text>
+    <rect x="425" y="554" width="360" height="12" fill="#66C2A5"/>
+    <text x="795" y="564" font-size="9" fill="#374151">128,000</text>
+
+    <text x="420" y="579" text-anchor="end">Penn Station</text>
+    <rect x="425" y="571" width="335" height="12" fill="#66C2A5"/>
+    <text x="770" y="581" font-size="9" fill="#374151">119,000</text>
+
+    <text x="420" y="596" text-anchor="end">LaGuardia Airport</text>
+    <rect x="425" y="588" width="275" height="12" fill="#FC8D62"/>
+    <text x="710" y="598" font-size="9" fill="#374151">98,000</text>
+
+    <text x="420" y="613" text-anchor="end">Times Sq</text>
+    <rect x="425" y="605" width="260" height="12" fill="#66C2A5"/>
+    <text x="695" y="615" font-size="9" fill="#374151">92,000</text>
+
+    <text x="420" y="630" text-anchor="end">Upper West Side South</text>
+    <rect x="425" y="622" width="247" height="12" fill="#66C2A5"/>
+    <text x="682" y="632" font-size="9" fill="#374151">88,000</text>
+
+    <text x="420" y="647" text-anchor="end">Union Sq</text>
+    <rect x="425" y="639" width="228" height="12" fill="#66C2A5"/>
+    <text x="663" y="649" font-size="9" fill="#374151">81,000</text>
+
+    <text x="420" y="664" text-anchor="end">East Village</text>
+    <rect x="425" y="656" width="214" height="12" fill="#66C2A5"/>
+    <text x="649" y="666" font-size="9" fill="#374151">76,000</text>
+
+    <text x="420" y="681" text-anchor="end">Midtown East</text>
+    <rect x="425" y="673" width="208" height="12" fill="#66C2A5"/>
+    <text x="643" y="683" font-size="9" fill="#374151">74,000</text>
+
+    <text x="420" y="698" text-anchor="end">Midtown North</text>
+    <rect x="425" y="690" width="200" height="12" fill="#66C2A5"/>
+    <text x="635" y="700" font-size="9" fill="#374151">71,000</text>
+
+    <text x="420" y="715" text-anchor="end">West Village</text>
+    <rect x="425" y="707" width="192" height="12" fill="#66C2A5"/>
+    <text x="627" y="717" font-size="9" fill="#374151">68,000</text>
+  </g>
+
+  <!-- Legend for borough colors -->
+  <g font-size="10" fill="#374151">
+    <circle cx="1070" cy="520" r="4" fill="#66C2A5"/>
+    <text x="1080" y="524">Manhattan</text>
+    <circle cx="1070" cy="540" r="4" fill="#FC8D62"/>
+    <text x="1080" y="544">Queens</text>
+  </g>
+</svg>

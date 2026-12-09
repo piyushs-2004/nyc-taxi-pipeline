@@ -1,0 +1,25 @@
+nyc_taxi:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <your_account>.<region>
+      user: <your_user>
+      password: <your_password>     # or use private_key_path
+      role: TRANSFORMER
+      database: NYC_TAXI_DEV
+      warehouse: COMPUTE_WH
+      schema: public
+      threads: 4
+      client_session_keep_alive: False
+
+    prod:
+      type: snowflake
+      account: <your_account>.<region>
+      user: <your_service_user>
+      private_key_path: /path/to/key.p8
+      role: TRANSFORMER_PROD
+      database: NYC_TAXI_PROD
+      warehouse: TRANSFORM_WH
+      schema: public
+      threads: 8

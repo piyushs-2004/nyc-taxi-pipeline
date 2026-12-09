@@ -1,0 +1,31 @@
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Airflow
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/webserver_config.py
+airflow/logs/
+
+# Secrets
+.env
+*.pem
+*.key
+profiles.yml
+!profiles.yml.example
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_taxi_trips
+    description: "Cleaned, deduplicated taxi trips with business-rule filtering applied"
+    columns:
+      - name: trip_natural_key
+        description: "Surrogate key derived from vendor + timestamps + locations + amount"
+        tests:
+          - not_null
+          - unique
+      - name: pickup_ts
+        tests:
+          - not_null
+      - name: dropoff_ts
+        tests:
+          - not_null
+      - name: trip_duration_minutes
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 720
+      - name: fare_amount
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              strictly: true
+      - name: pickup_location_id
+        tests:
+          - relationships:
+              to: ref('stg_taxi_zones')
+              field: location_id
+      - name: dropoff_location_id
+        tests:
+          - relationships:
+              to: ref('stg_taxi_zones')
+              field: location_id
+
+  - name: stg_taxi_zones
+    description: "NYC TLC taxi zone lookup"
+    columns:
+      - name: location_id
+        tests:
+          - not_null
+          - unique
+      - name: borough
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island', 'EWR', 'Unknown']
