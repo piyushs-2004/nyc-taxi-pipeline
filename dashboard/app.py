@@ -88,7 +88,7 @@ borough_filter = st.sidebar.multiselect(
 
 st.sidebar.divider()
 st.sidebar.caption("Built by Piyush Singh")
-st.sidebar.caption("[GitHub repo](https://github.com/)")
+st.sidebar.caption("[GitHub repo](https://github.com/piyushs-2004/nyc-taxi-pipeline)")
 
 
 # --------------------------------------------------------------------------- #

@@ -140,6 +140,8 @@ pip install -r dashboard/requirements.txt
 streamlit run dashboard/app.py
 ```
 
+**[Live Demo →](https://nyc-taxi-pipeline-hsvbqb4zhdl4oujzmibznh.streamlit.app)**
+
 Deploy for free on [Streamlit Community Cloud](https://share.streamlit.io) — the app falls back to demo mode automatically if no Snowflake credentials are configured, so it works as a public portfolio link without leaking data. See `dashboard/README.md` for details.
 
 ---
